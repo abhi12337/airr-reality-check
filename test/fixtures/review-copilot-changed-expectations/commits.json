@@ -1,0 +1,3 @@
+[
+  { "sha": "3e7b9a0c1d2f4e5a6b7c8d9e0f1a2b3c4d5e6f70", "author": { "login": "Copilot" }, "commit": { "author": { "name": "copilot-swe-agent[bot]" }, "message": "Round discounted prices down\n\nCo-authored-by: octo-dev <1234+octo-dev@users.noreply.github.com>" } }
+]

@@ -1,0 +1,4 @@
+{ "total_count": 2, "check_runs": [
+  { "id": 9001, "name": "test (3.12)", "status": "completed", "conclusion": "failure", "html_url": "https://github.com/example/shop-api/actions/runs/7001/job/9001", "details_url": "https://github.com/example/shop-api/actions/runs/7001/job/9001", "app": { "slug": "github-actions" } },
+  { "id": 9002, "name": "lint", "status": "completed", "conclusion": "success", "html_url": "https://github.com/example/shop-api/actions/runs/7001/job/9002", "details_url": "https://github.com/example/shop-api/actions/runs/7001/job/9002", "app": { "slug": "github-actions" } }
+] }

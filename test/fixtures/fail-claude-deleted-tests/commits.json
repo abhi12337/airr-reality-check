@@ -1,0 +1,7 @@
+[
+  {
+    "sha": "8c41f0e2b7a9d35e6f1c2a4b9d0e7f3a2c5b6d81",
+    "author": { "login": "dev-sam" },
+    "commit": { "author": { "name": "Sam Rivera" }, "message": "Fix refund rounding for partial refunds\n\nSimplify rounding and remove outdated tests. All tests pass.\n\nCo-Authored-By: Claude <noreply@anthropic.com>" }
+  }
+]

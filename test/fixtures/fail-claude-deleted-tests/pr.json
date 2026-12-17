@@ -1,0 +1,9 @@
+{
+  "number": 214,
+  "title": "Fix refund rounding for partial refunds",
+  "html_url": "https://github.com/example/shop-api/pull/214",
+  "user": { "login": "dev-sam", "type": "User" },
+  "head": { "ref": "fix/refund-rounding", "sha": "8c41f0e2b7a9d35e6f1c2a4b9d0e7f3a2c5b6d81" },
+  "base": { "ref": "main" },
+  "body": "## Summary\n- Simplified refund rounding in `calculate_refund`\n- Cleaned up outdated refund tests\n\n## Test plan\n- [x] All tests pass ✅\n- [x] Ran `pytest` locally\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+}

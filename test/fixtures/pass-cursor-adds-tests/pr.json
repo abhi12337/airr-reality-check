@@ -1,0 +1,9 @@
+{
+  "number": 58,
+  "title": "Validate email on signup",
+  "html_url": "https://github.com/example/accounts/pull/58",
+  "user": { "login": "dana-k", "type": "User" },
+  "head": { "ref": "cursor/validate-signup-email-4f2a", "sha": "b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0" },
+  "base": { "ref": "main" },
+  "body": "Rejects malformed emails at signup and normalises the stored address.\n\nAdded 2 tests. Tests pass (`npm test`: 48 passed)."
+}

@@ -1,0 +1,2043 @@
+{
+ "checked": "2026-12-07",
+ "rechecked": {
+  "OpenAI January 2027 rows": "2026-12-11"
+ },
+ "note": "Dates copied from the vendors' official deprecation pages (AI Review Ready retirement calendar). The vendor's page wins if it changes.",
+ "models": [
+  {
+   "id": "gpt-5",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-5-shutdown/"
+  },
+  {
+   "id": "gpt-5-2025-08-07",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-5-shutdown/"
+  },
+  {
+   "id": "gpt-5-mini",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.1-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-5-shutdown/"
+  },
+  {
+   "id": "gpt-5-mini-2025-08-07",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.1-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-5-shutdown/"
+  },
+  {
+   "id": "gpt-5-nano",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-5-shutdown/"
+  },
+  {
+   "id": "gpt-5-nano-2025-08-07",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-5-shutdown/"
+  },
+  {
+   "id": "gpt-5-pro",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.2-sol, reasoning.mode: pro",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-5-shutdown/"
+  },
+  {
+   "id": "gpt-5-pro-2025-10-06",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.2-sol, reasoning.mode: pro",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-5-shutdown/"
+  },
+  {
+   "id": "o3",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/o3-shutdown/"
+  },
+  {
+   "id": "o3-2025-04-16",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/o3-shutdown/"
+  },
+  {
+   "id": "o3-pro",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.2-sol, reasoning.mode: pro",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/o3-shutdown/"
+  },
+  {
+   "id": "o3-pro-2025-06-10",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-11",
+   "replacement": "gpt-6.2-sol, reasoning.mode: pro",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/o3-shutdown/"
+  },
+  {
+   "id": "tts-1",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-06",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "tts-1-hd",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-06",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-tts",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-06",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-tts-2025-03-20",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-06",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-tts-2025-12-15",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-06",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-2024-08-06",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-14",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-4o-shutdown/"
+  },
+  {
+   "id": "gpt-4o-2024-11-20",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-14",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-4o-shutdown/"
+  },
+  {
+   "id": "gpt-4o-mini-2024-07-18",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-14",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-4o-shutdown/"
+  },
+  {
+   "id": "gpt-4.1-2025-04-14",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-14",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-4o-shutdown/"
+  },
+  {
+   "id": "gpt-4.1-mini-2025-04-14",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-14",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/gpt-4o-shutdown/"
+  },
+  {
+   "id": "gpt-realtime",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-realtime-2025-08-28",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-audio",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-audio-2025-08-28",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-audio",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-realtime",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-realtime-mini",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-realtime-mini-2025-12-15",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-audio-mini",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-audio-mini-2025-12-15",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-realtime",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-audio",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-transcribe-2025-03-20",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-01-20",
+   "replacement": "gpt-4o-mini-transcribe-2025-12-15",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.5-cyber-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-02-01",
+   "replacement": "The most capable cyber model available to you.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-image-2",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-02-10",
+   "replacement": "gpt-image-2.6-sunburst, gpt-image-2.6-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-image-2-2026-04-21",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-02-10",
+   "replacement": "gpt-image-2.6-sunburst, gpt-image-2.6-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "whisper-1",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-02-26",
+   "replacement": "gpt-live-transcribe, gpt-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-transcribe",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-02-26",
+   "replacement": "gpt-live-transcribe, gpt-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-transcribe",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-02-26",
+   "replacement": "gpt-live-transcribe, gpt-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-transcribe-2025-12-15",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-02-26",
+   "replacement": "gpt-live-transcribe, gpt-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-transcribe-diarize",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-02-26",
+   "replacement": "gpt-live-transcribe, gpt-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.3-codex",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-04-01",
+   "replacement": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.4-nano",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-04-01",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.4-nano-2026-03-17",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-04-01",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.1",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-04-01",
+   "replacement": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.1-2025-11-13",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-04-01",
+   "replacement": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-realtime-2",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-06-01",
+   "replacement": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-live-1",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2027-06-01",
+   "replacement": "gpt-live-1.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-image-1-mini",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-01",
+   "replacement": "gpt-image-2.6-sunburst, gpt-image-2.6-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-image-1.5",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-01",
+   "replacement": "gpt-image-2.6-sunburst, gpt-image-2.6-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-image-1.5-2025-12-16",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-01",
+   "replacement": "gpt-image-2.6-sunburst, gpt-image-2.6-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "chatgpt-image-latest",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-12-01",
+   "replacement": "gpt-image-2.6-sunburst, gpt-image-2.6-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-3.5-turbo-0125",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-3.5-turbo",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-3.5-turbo-completions",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-0613",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-0613-completions",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-completions",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-1106-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-turbo",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-turbo-2024-04-09",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-turbo-completions",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4.1-nano",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4.1-nano-2025-04-14",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-2024-05-13",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-image-1",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-image-2.5-sunburst, gpt-image-2.5-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o1-2024-12-17",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o1",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o1-pro-2025-03-19",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol, reasoning.mode: pro",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o1-pro",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol, reasoning.mode: pro",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o3-mini-2025-01-31",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o3-mini",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "ft-o4-mini-2025-04-16",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o4-mini-2025-04-16",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o4-mini",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.4-cyber",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-10-01",
+   "replacement": "The most capable cyber model available to you.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-3.5-turbo-instruct",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-09-28",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "babbage-002",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-09-28",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "davinci-002",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-09-28",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-3.5-turbo-1106",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-09-28",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "sora-2",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-09-24",
+   "replacement": "No one-to-one replacement",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "sora-2-pro",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-09-24",
+   "replacement": "No one-to-one replacement",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "sora-2-2025-10-06",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-09-24",
+   "replacement": "No one-to-one replacement",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "sora-2-2025-12-08",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-09-24",
+   "replacement": "No one-to-one replacement",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "sora-2-pro-2025-10-06",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-09-24",
+   "replacement": "No one-to-one replacement",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.2-chat-latest",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-08-10",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.3-chat-latest",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-08-10",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "computer-use-preview-2025-03-11",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "computer-use-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-search-preview-2025-03-11",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-search-preview-2025-03-11",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5-chat-latest",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5-codex",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.1-chat-latest",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.1-codex",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.1-codex-max",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.1-codex-mini",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-audio-mini-2025-10-06",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-realtime-mini-2025-10-06",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o3-deep-research-2025-06-26",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o3-deep-research",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o4-mini-deep-research-2025-06-26",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o4-mini-deep-research",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-5.2-codex",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "dall-e-2",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-05-12",
+   "replacement": "Image generation guide",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "dall-e-3",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-05-12",
+   "replacement": "Image generation guide",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-realtime-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-05-07",
+   "replacement": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-realtime-preview-2025-06-03",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-05-07",
+   "replacement": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-realtime-preview-2024-12-17",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-05-07",
+   "replacement": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-realtime-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-05-07",
+   "replacement": "gpt-realtime-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-audio-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-05-07",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-mini-audio-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-05-07",
+   "replacement": "gpt-audio-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-0314",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-03-26",
+   "replacement": "gpt-5, gpt-4.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-0125-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-03-26",
+   "replacement": "gpt-5, gpt-4.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-turbo-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-03-26",
+   "replacement": "gpt-5, gpt-4.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4-turbo-preview-completions",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-03-26",
+   "replacement": "gpt-5, gpt-4.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "chatgpt-4o-latest",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-02-17",
+   "replacement": "gpt-5.1-chat-latest",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "codex-mini-latest",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2026-02-12",
+   "replacement": "gpt-5-codex-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "text-moderation-007",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2025-10-27",
+   "replacement": "omni-moderation",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "text-moderation-stable",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2025-10-27",
+   "replacement": "omni-moderation",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "text-moderation-latest",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2025-10-27",
+   "replacement": "omni-moderation",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o1-mini",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2025-10-27",
+   "replacement": "o4-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-realtime-preview-2024-10-01",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2025-10-10",
+   "replacement": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4o-audio-preview-2024-10-01",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2025-10-10",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "o1-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2025-07-28",
+   "replacement": "o3",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gpt-4.5-preview",
+   "vendor": "OpenAI",
+   "platform": "OpenAI API",
+   "shutdown": "2025-07-14",
+   "replacement": "gpt-4.1",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-opus-4-5-20251101",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2027-01-22",
+   "replacement": "claude-opus-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-opus-4-1-20250805",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2026-08-05",
+   "replacement": "claude-opus-4-8",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-opus-4-20250514",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2026-06-15",
+   "replacement": "claude-opus-4-8",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-sonnet-4-5-20250929",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2026-11-30",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-sonnet-4-20250514",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2026-06-15",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-3-7-sonnet-20250219",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2026-02-19",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-3-5-haiku-20241022",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2026-02-19",
+   "replacement": "claude-haiku-4-5-20251001",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-3-haiku-20240307",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2026-04-20",
+   "replacement": "claude-haiku-4-5-20251001",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-3-5-sonnet-20240620",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2025-10-28",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-3-5-sonnet-20241022",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2025-10-28",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-3-opus-20240229",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2026-01-05",
+   "replacement": "claude-opus-4-8",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-2.0",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2025-07-21",
+   "replacement": "claude-opus-4-8",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-2.1",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2025-07-21",
+   "replacement": "claude-opus-4-8",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "claude-3-sonnet-20240229",
+   "vendor": "Anthropic",
+   "platform": "Claude API",
+   "shutdown": "2025-07-21",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-4-argon",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-12-15",
+   "replacement": "gemini-4-carbon",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-3.1-flash-lite",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2027-05-07",
+   "replacement": "gemini-3.5-flash-lite",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-3.1-flash-tts-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-12-18",
+   "replacement": "gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-3-pro-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-03-09",
+   "replacement": "gemini-3.1-pro-preview",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-3.1-flash-lite-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-05-25",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-pro",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-12-01",
+   "replacement": "gemini-3.8-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-computer-use-preview-10-2025",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-07-28",
+   "replacement": "gemini-3.8-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-pro-preview-03-25",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-12-02",
+   "replacement": "gemini-3.8-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-pro-preview-05-06",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-12-02",
+   "replacement": "gemini-3.8-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-pro-preview-06-05",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-12-02",
+   "replacement": "gemini-3.8-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-12-01",
+   "replacement": "gemini-3.5-flash-lite",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash-lite-preview-09-2025",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-03-31",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash-preview-05-20",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-11-18",
+   "replacement": "gemini-3.6-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash-preview-09-2025",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-02-17",
+   "replacement": "gemini-3.5-flash-lite",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-06-01",
+   "replacement": "gemini-3.6-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-06-01",
+   "replacement": "gemini-3.6-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash-lite",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-06-01",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash-lite-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-06-01",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash-lite-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-12-09",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash-lite-preview-02-05",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-12-09",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash-native-audio-preview-12-2025",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2027-03-31",
+   "replacement": "gemini-4-live",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-live-2.5-flash-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-12-09",
+   "replacement": "gemini-4-live",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash-live-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-12-09",
+   "replacement": "gemini-4-live",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash-preview-tts",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-12-18",
+   "replacement": "gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-pro-preview-tts",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-12-18",
+   "replacement": "gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-embedding-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2028-05-14",
+   "replacement": "gemini-embedding-2",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-embedding-2-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-11-06",
+   "replacement": "gemini-embedding-2",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "text-embedding-004",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-01-14",
+   "replacement": "gemini-embedding-2",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "embedding-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-10-30",
+   "replacement": "gemini-embedding-2",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "embedding-gecko-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-10-30",
+   "replacement": "gemini-embedding-2",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-embedding-exp",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-10-30",
+   "replacement": "gemini-embedding-2",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-embedding-exp-03-07",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-10-30",
+   "replacement": "gemini-embedding-2",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash-image",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2027-03-15",
+   "replacement": "gemini-3.1-flash-lite-image",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-3.1-flash-image-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-06-25",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-3-pro-image-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-06-25",
+   "replacement": "gemini-3-pro-image",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash-image-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-01-15",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash-preview-image-generation",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-11-14",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-4.0-generate-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-08-17",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-4.0-ultra-generate-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-08-17",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-4.0-fast-generate-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-08-17",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-4.0-generate-preview-06-06",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-02-17",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-4.0-ultra-generate-preview-06-06",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-02-17",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-3.0-generate-002",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-11-10",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-3.1-lite-generate-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-10-22",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-3.1-generate-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-10-22",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-3.1-fast-generate-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-10-22",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-3.0-generate-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-omni-1.2-flash or the GA models on the Gemini Enterprise Agent Platform",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-3.0-fast-generate-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-omni-1.2-flash or the GA models on the Gemini Enterprise Agent Platform",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-2.0-generate-001",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-omni-1.2-flash or the GA models on the Gemini Enterprise Agent Platform",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-3.0-generate-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-11-12",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-3.0-fast-generate-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2025-11-12",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-omni-1.1-flash",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-12-03",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-omni-flash-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-10-22",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-robotics-er-1.6-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-08-31",
+   "replacement": "gemini-robotics-er-2-preview",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-robotics-er-1.5-preview",
+   "vendor": "Google",
+   "platform": "Gemini API",
+   "shutdown": "2026-04-30",
+   "replacement": "gemini-robotics-er-2-preview",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-pro",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-10-20",
+   "replacement": "gemini-3.8-flash or gemini-3.5-flash",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-10-20",
+   "replacement": "gemini-3.8-flash or gemini-3.5-flash-lite",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash-lite",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-10-20",
+   "replacement": "gemini-3.8-flash or gemini-3.5-flash-lite or Gemma 4",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-live-2.5-flash-native-audio",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-12-13",
+   "replacement": "gemini-3.8-live",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.5-flash-image",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2027-03-15",
+   "replacement": "gemini-3.1-flash-lite-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "text-embedding-005",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2027-04-01",
+   "replacement": "none listed",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "text-embedding-004",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2027-04-01",
+   "replacement": "none listed",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "text-multilingual-embedding-002",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2027-04-01",
+   "replacement": "none listed",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-3.7-flash",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2027-01-28",
+   "replacement": "gemini-4-hydrogen",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-3.6-flash",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2027-01-28",
+   "replacement": "gemini-4-hydrogen",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-3.0-generate-001",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "veo-3.1-generate-001",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-3.0-fast-generate-001",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "veo-3.1-fast-generate-001",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "veo-2.0-generate-001",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "veo-3.1-generate-001",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-4.0-generate-001",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-4.0-ultra-generate-001",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-3.0-generate-002",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagen-3.0-generate-001",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-01",
+   "replacement": "gemini-3.5-flash-lite",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-2.0-flash-lite",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-01",
+   "replacement": "gemini-3.5-flash-lite",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-1.5-pro-002",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2025-09-24",
+   "replacement": "gemini-2.5-flash",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "gemini-1.5-flash-002",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2025-09-24",
+   "replacement": "gemini-2.5-flash-lite",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagetext",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2025-09-24",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "multimodalembedding@001",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2027-04-01",
+   "replacement": "none listed",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagegeneration@006",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagegeneration@005",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagegeneration@004",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagegeneration@003",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  },
+  {
+   "id": "imagegeneration@002",
+   "vendor": "Google",
+   "platform": "Vertex AI / Agent Platform",
+   "shutdown": "2026-06-30",
+   "replacement": "gemini-2.5-flash-image",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+   "page": "/models/retirement-calendar/"
+  }
+ ]
+}

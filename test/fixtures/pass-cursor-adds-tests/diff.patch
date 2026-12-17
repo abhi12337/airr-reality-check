@@ -1,0 +1,40 @@
+diff --git a/src/signup.js b/src/signup.js
+index 2b4c6d8..7e9f1a3 100644
+--- a/src/signup.js
++++ b/src/signup.js
+@@ -1,8 +1,14 @@
+ const { createUser } = require("./db");
+ 
++const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
++
+ async function signup({ email, password }) {
++  if (!EMAIL.test(String(email || "").trim())) {
++    throw new Error("invalid email");
++  }
+   if (!password || password.length < 12) {
+     throw new Error("password too short");
+   }
+-  return createUser({ email, password });
++  return createUser({ email: email.trim().toLowerCase(), password });
+ }
+ 
+diff --git a/test/signup.test.js b/test/signup.test.js
+index 5a1e7c0..d3b8f24 100644
+--- a/test/signup.test.js
++++ b/test/signup.test.js
+@@ -14,4 +14,16 @@ describe("signup", () => {
+       signup({ email: "a@b.co", password: "short" })
+     ).rejects.toThrow("password too short");
+   });
++
++  it("rejects an email without a domain", async () => {
++    await expect(
++      signup({ email: "sam@", password: "correct horse battery" })
++    ).rejects.toThrow("invalid email");
++  });
++
++  it("stores the email trimmed and lower-cased", async () => {
++    await signup({ email: "  Sam@Example.COM ", password: "correct horse battery" });
++    expect(createUser).toHaveBeenCalledWith({ email: "sam@example.com", password: "correct horse battery" });
++  });
+ });

@@ -1,0 +1,19 @@
+{
+  "name": "airr-reality-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: checks pull requests opened by AI coding agents. Tests deleted or weakened, 'all tests pass' claims vs real CI, retired AI model IDs. Deterministic, zero dependencies.",
+  "main": "src/main.js",
+  "bin": { "airr-reality-check-local": "bin/local-run.js" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/local-run.js test/fixtures/fail-claude-deleted-tests",
+    "examples": "node scripts/make-examples.js"
+  },
+  "files": ["action.yml", "src", "bin", "models.json"],
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "author": "Abheesht Tripathi",
+  "homepage": "https://aireviewready.in/reality-check/",
+  "keywords": ["github-action", "ai-agents", "claude-code", "codex", "copilot", "cursor", "devin", "pull-request", "tests", "ci"]
+}

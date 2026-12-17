@@ -1,0 +1,52 @@
+name: "AIRR Reality Check"
+description: "AI agents say 'done'. Reality Check shows what actually happened: deleted/skipped/weakened tests, 'tests pass' claims vs real CI, retired AI model IDs."
+author: "Abheesht Tripathi"
+branding:
+  icon: "check-circle"
+  color: "orange"
+inputs:
+  github-token:
+    description: "Token for the GitHub API. The default job token is enough; needs contents: read, pull-requests: write, checks: read, statuses: read."
+    default: ${{ github.token }}
+  fail-on:
+    description: "Fail the job on: none (never), fail (verdict FAIL), review (verdict FAIL or REVIEW)"
+    default: "fail"
+  only-agent-prs:
+    description: "true = check only PRs with AI-agent signals (bot author, Co-Authored-By trailers...). false = check every PR"
+    default: "false"
+  wait-minutes:
+    description: "If the PR claims tests/build/deploy succeeded, wait up to this many minutes for other checks on the head commit to finish (0-60)"
+    default: "5"
+  comment:
+    description: "Post (and then keep updating) one PR comment with the result (true/false)"
+    default: "true"
+  evidence-path:
+    description: "Where to write the JSON evidence file, relative to the workspace"
+    default: "airr-reality-check.json"
+  pr-number:
+    description: "PR number, for events other than pull_request / pull_request_target (e.g. workflow_dispatch)"
+    default: ""
+  self-check-run-id:
+    description: "Optional: this job's check run id (pass job.check_run_id in an expression), so the action never waits for itself"
+    default: ""
+  include-docs:
+    description: "Also look for retired model IDs in added Markdown lines (true/false)"
+    default: "false"
+outputs:
+  verdict:
+    description: "PASS, REVIEW, FAIL or SKIPPED"
+  fail-count:
+    description: "Number of FAIL findings"
+  review-count:
+    description: "Number of REVIEW findings"
+  evidence-path:
+    description: "Absolute path of the JSON evidence file"
+  comment-url:
+    description: "URL of the PR comment (empty if not posted)"
+  agent-pr:
+    description: "true if AI-agent signals were found"
+  agent:
+    description: "Most likely agent (e.g. Claude Code, OpenAI Codex), empty if none"
+runs:
+  using: "node24"
+  main: "src/main.js"

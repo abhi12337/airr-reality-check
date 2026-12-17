@@ -1,0 +1,9 @@
+{
+  "number": 142,
+  "title": "Round discounted prices down to the cent",
+  "html_url": "https://github.com/example/storefront/pull/142",
+  "user": { "login": "Copilot", "type": "Bot" },
+  "head": { "ref": "copilot/fix-discount-rounding", "sha": "3e7b9a0c1d2f4e5a6b7c8d9e0f1a2b3c4d5e6f70" },
+  "base": { "ref": "main" },
+  "body": "Fixes #141\n\nDiscounted prices are now rounded down to the cent instead of to the nearest cent, as requested in the issue.\n\n- Updated `applyDiscount` in `src/pricing.ts`\n- Updated the expected value in the pricing test\n- Pinned the summary model\n\nAll unit tests pass."
+}

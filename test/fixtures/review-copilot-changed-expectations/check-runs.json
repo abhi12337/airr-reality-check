@@ -1,0 +1,4 @@
+{ "total_count": 2, "check_runs": [
+  { "id": 8101, "name": "build", "status": "completed", "conclusion": "success", "html_url": "https://github.com/example/storefront/actions/runs/5101/job/8101", "details_url": "https://github.com/example/storefront/actions/runs/5101/job/8101", "app": { "slug": "github-actions" } },
+  { "id": 8102, "name": "test", "status": "completed", "conclusion": "success", "html_url": "https://github.com/example/storefront/actions/runs/5101/job/8102", "details_url": "https://github.com/example/storefront/actions/runs/5101/job/8102", "app": { "slug": "github-actions" } }
+] }
