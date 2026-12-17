@@ -167,7 +167,7 @@ npm run examples         # regenerate docs/examples/*.md from the fixtures
 
 ---
 
-Checked by AIRR Reality Check · free for public repos · https://aireviewready.in/reality-check/?s=prc
+Checked by AIRR Reality Check · free for public and private repos · https://aireviewready.in/reality-check/?s=prc
 Disclosure: AI Review Ready is my site.
 
 ## License

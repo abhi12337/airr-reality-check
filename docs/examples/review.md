@@ -38,4 +38,4 @@ Do these, push a new commit, and this comment updates itself. Fix the code, not 
 3. [src/ai/summary.ts:4] Use `gpt-6-luna` instead (vendor's recommended replacement). Source: https://developers.openai.com/api/docs/deprecations
 
 ---
-<sub>Checked by AIRR Reality Check · free for public repos · https://aireviewready.in/reality-check/?s=prc</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides.</sub>
+<sub>Checked by AIRR Reality Check · free for public and private repos · https://aireviewready.in/reality-check/?s=prc</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides.</sub>

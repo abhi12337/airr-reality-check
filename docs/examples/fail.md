@@ -34,4 +34,4 @@ Do these, push a new commit, and this comment updates itself. Fix the code, not 
 2. [tests/test_refunds.py:34] Restore the removed tests. If they fail, fix the code under test instead of removing the test.
 
 ---
-<sub>Checked by AIRR Reality Check · free for public repos · https://aireviewready.in/reality-check/?s=prc</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides.</sub>
+<sub>Checked by AIRR Reality Check · free for public and private repos · https://aireviewready.in/reality-check/?s=prc</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides.</sub>

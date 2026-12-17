@@ -22,4 +22,4 @@ No tests deleted, skipped or weakened, and no test configuration loosened.
 No retired or retiring model IDs on added lines (226 IDs, data checked 2026-12-07).
 
 ---
-<sub>Checked by AIRR Reality Check · free for public repos · https://aireviewready.in/reality-check/?s=prc</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides.</sub>
+<sub>Checked by AIRR Reality Check · free for public and private repos · https://aireviewready.in/reality-check/?s=prc</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides.</sub>

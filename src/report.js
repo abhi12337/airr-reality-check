@@ -3,7 +3,7 @@
 // the AI agent that opened the PR (it gets a numbered fix list and a hidden JSON block).
 
 const MARKER = "<!-- airr-reality-check -->";
-const FOOTER = "Checked by AIRR Reality Check · free for public repos · https://aireviewready.in/reality-check/?s=prc";
+const FOOTER = "Checked by AIRR Reality Check · free for public and private repos · https://aireviewready.in/reality-check/?s=prc";
 const MAX = 60000;
 const LABEL = { fail: "FAIL", review: "REVIEW", info: "NOTE" };
 

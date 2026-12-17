@@ -52,7 +52,7 @@ test("rendered comment: marker first, footer text exact, hidden JSON cannot clos
   const md = render(r);
   assert.ok(md.startsWith(MARKER));
   assert.ok(md.includes(FOOTER));
-  assert.equal(FOOTER, "Checked by AIRR Reality Check · free for public repos · https://aireviewready.in/reality-check/?s=prc");
+  assert.equal(FOOTER, "Checked by AIRR Reality Check · free for public and private repos · https://aireviewready.in/reality-check/?s=prc");
   const hidden = md.slice(md.indexOf("<!-- airr-reality-check:json"));
   assert.equal(hidden.indexOf("-->"), hidden.length - 4);
   assert.ok(md.includes("For the AI agent that opened this PR"));
