@@ -6,10 +6,10 @@ branding:
   color: "orange"
 inputs:
   github-token:
-    description: "Token for the GitHub API. The default job token is enough; needs contents: read, pull-requests: write, checks: read, statuses: read."
+    description: "Token for the GitHub API. The default job token is enough; needs contents: read, pull-requests: write, checks: read, statuses: read (optional: actions: read, to tell 'CI failed to start' from 'no CI ran')."
     default: ${{ github.token }}
   fail-on:
-    description: "Fail the job on: none (never), fail (verdict FAIL), review (verdict FAIL or REVIEW)"
+    description: "Fail the job on: none (never), fail (verdict FAIL: only checks measured >= 80% precise on real agent PRs can give FAIL), review (verdict FAIL or REVIEW, includes strong signals)"
     default: "fail"
   only-agent-prs:
     description: "true = check only PRs with AI-agent signals (bot author, Co-Authored-By trailers...). false = check every PR"

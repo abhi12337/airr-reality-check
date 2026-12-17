@@ -46,6 +46,7 @@ function client({ token, baseUrl = "https://api.github.com", fetchImpl = globalT
     listCommits: (o, r, n) => paginate(`/repos/${o}/${r}/pulls/${n}/commits`, d => d, 3),
     listCheckRuns: (o, r, sha) => paginate(`/repos/${o}/${r}/commits/${sha}/check-runs?filter=latest`, d => d && d.check_runs, 10),
     listStatuses: (o, r, sha) => request("GET", `/repos/${o}/${r}/commits/${sha}/status?per_page=100`).then(x => (x.data && x.data.statuses) || []),
+    listWorkflowRuns: (o, r, sha) => request("GET", `/repos/${o}/${r}/actions/runs?head_sha=${sha}&per_page=30`).then(x => (x.data && x.data.workflow_runs) || []),
     listComments: (o, r, n) => paginate(`/repos/${o}/${r}/issues/${n}/comments`, d => d, 20),
     createComment: (o, r, n, body) => request("POST", `/repos/${o}/${r}/issues/${n}/comments`, { body }).then(x => x.data),
     updateComment: (o, r, id, body) => request("PATCH", `/repos/${o}/${r}/issues/comments/${id}`, { body }).then(x => x.data),

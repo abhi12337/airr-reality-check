@@ -12,13 +12,29 @@ const { run } = require("../src/main");
 const FX = path.join(__dirname, "fixtures");
 
 // ---------------------------------------------------------------- demo fixtures (the marketing examples)
-test("FAIL fixture: Claude Code said 'all tests pass', deleted 2 tests, CI failed", () => {
+test("planted-problems fixture: Claude Code said 'all tests pass', deleted 2 tests, CI failed -> REVIEW (checks not yet proven on real PRs never FAIL)", () => {
   const r = runFixture(path.join(FX, "fail-claude-deleted-tests"));
-  assert.equal(r.verdict, "FAIL");
+  assert.equal(r.verdict, "REVIEW");
   assert.equal(r.agent.agent, "Claude Code");
-  assert.deepEqual(r.findings.filter(f => f.severity === "fail").map(f => f.rule).sort(), ["claim-tests-contradicted", "test-removed"]);
-  assert.equal(exitCode(r, "fail"), 1);
+  const strong = r.findings.filter(f => f.unproven).map(f => f.rule).sort();
+  assert.deepEqual(strong, ["claim-tests-contradicted", "test-removed"]);
+  assert.ok(r.findings.every(f => f.severity !== "fail"));
+  assert.equal(r.findings[0].unproven, true, "the would-be FAIL findings come first");
+  assert.equal(exitCode(r, "fail"), 0);
+  assert.equal(exitCode(r, "review"), 1);
   assert.equal(exitCode(r, "none"), 0);
+});
+
+test("accuracy policy: a check family in CAN_FAIL reports FAIL again (mechanism for checks that clear the bar)", () => {
+  const { CAN_FAIL } = require("../src/core");
+  assert.equal(CAN_FAIL.size, 0, "v1.1.0: no FAIL check has cleared >= 80% precision on >= 5 labelled real cases");
+  CAN_FAIL.add("tests-removed"); CAN_FAIL.add("claim-contradicted");
+  try {
+    const r = runFixture(path.join(FX, "fail-claude-deleted-tests"));
+    assert.equal(r.verdict, "FAIL");
+    assert.deepEqual(r.findings.filter(f => f.severity === "fail").map(f => f.rule).sort(), ["claim-tests-contradicted", "test-removed"]);
+    assert.equal(exitCode(r, "fail"), 1);
+  } finally { CAN_FAIL.clear(); }
 });
 
 test("REVIEW fixture: Copilot changed an expected value, lowered coverage, added a retiring model", () => {
@@ -95,17 +111,18 @@ test("action: creates the comment once, then updates the same comment; writes ou
   const q = quiet();
   const code1 = await run(env(dir), deps(api, q.log));
   const code2 = await run(env(dir), deps(api, q.log));
-  assert.equal(code1, 1);
-  assert.equal(code2, 1);
+  assert.equal(code1, 0, "REVIEW does not fail the job with the default fail-on");
+  assert.equal(code2, 0);
   assert.deepEqual(api.state.calls, ["create", "update:99"]);
   assert.equal(api.state.comments.length, 1);
   const out = fs.readFileSync(path.join(dir, "out.txt"), "utf8");
-  assert.match(out, /^verdict=FAIL$/m);
+  assert.match(out, /^verdict=REVIEW$/m);
   assert.match(out, /^agent=Claude Code$/m);
   const ev = JSON.parse(fs.readFileSync(path.join(dir, "airr-reality-check.json"), "utf8"));
-  assert.equal(ev.verdict, "FAIL");
-  assert.match(fs.readFileSync(path.join(dir, "summary.md"), "utf8"), /AIRR Reality Check: FAIL/);
-  assert.ok(q.lines.some(l => l.startsWith("::error file=tests/test_refunds.py,line=34,")));
+  assert.equal(ev.verdict, "REVIEW");
+  assert.match(fs.readFileSync(path.join(dir, "summary.md"), "utf8"), /AIRR Reality Check: REVIEW/);
+  assert.ok(q.lines.some(l => l.startsWith("::warning file=tests/test_refunds.py,line=34,")));
+  assert.equal(await run(env(dir, { "INPUT_FAIL-ON": "review" }), deps(api, q.log)), 1, "fail-on: review blocks on it");
   assert.ok(!q.lines.join("\n").includes("ghs_FAKE_TOKEN"), "token must never be printed");
 });
 
@@ -175,4 +192,19 @@ test("action: not a PR event -> nothing to do", async () => {
   delete e["INPUT_PR-NUMBER"];
   assert.equal(await run(e, deps({}, q.log)), 0);
   assert.match(q.lines[0], /not for a pull request/);
+});
+
+test("action: no check on the head commit -> reads the workflow runs and reports 'CI failed to start' (optional, needs actions: read)", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "arc-"));
+  const api = fakeApi(path.join(FX, "fail-claude-deleted-tests"), { checkSeq: [[]] });
+  let asked = 0;
+  api.listWorkflowRuns = async () => { asked++; return [{ id: 1, name: "CI", status: "completed", conclusion: "startup_failure", html_url: "https://github.com/example/shop-api/actions/runs/1" }]; };
+  await run(env(dir, { "INPUT_WAIT-MINUTES": "0" }), deps(api, quiet().log));
+  assert.equal(asked, 1);
+  const ev = JSON.parse(fs.readFileSync(path.join(dir, "airr-reality-check.json"), "utf8"));
+  assert.match(ev.claims.find(c => c.kind === "tests").reality, /^CI failed to start/);
+  // no permission for the Actions API: same result as before, no crash
+  api.listWorkflowRuns = async () => { throw Object.assign(new Error("Resource not accessible"), { status: 403 }); };
+  assert.equal(await run(env(dir, { "INPUT_WAIT-MINUTES": "0" }), deps(api, quiet().log)), 0);
+  assert.match(JSON.parse(fs.readFileSync(path.join(dir, "airr-reality-check.json"), "utf8")).claims.find(c => c.kind === "tests").reality, /no CI checks ran/);
 });

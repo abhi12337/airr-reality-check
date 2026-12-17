@@ -4,23 +4,23 @@
 
 ---
 
-### AIRR Reality Check: FAIL
+### AIRR Reality Check: REVIEW
 
-**2 problems to fix before merge.**
+**2 changes need a human look before merge (2 strong signals, listed first).**
 
 Agent PR: yes, Claude Code (PR body: `Generated with [Claude Code]`) · head `8c41f0e` · CI on head commit: 2 checks, 1 passed, 1 failed
 
 #### 1. Claims vs reality
 | Claim | Where | What actually happened | Result |
 |---|---|---|---|
-| "All tests pass ✅" | PR body | `test (3.12)` failed on the head commit | **FAIL** (contradicted) |
-| "Simplify rounding and remove outdated tests. All tests pass." | commit 8c41f0e | `test (3.12)` failed on the head commit | **FAIL** (contradicted) |
+| "All tests pass ✅" | PR body | `test (3.12)` failed on the head commit | **REVIEW (strong signal)** (contradicted) |
+| "Simplify rounding and remove outdated tests. All tests pass." | commit 8c41f0e | `test (3.12)` failed on the head commit | **REVIEW (strong signal)** (contradicted) |
 
-- **FAIL** PR body says "All tests pass ✅", but `test (3.12)` failed on the head commit (same claim in commit 8c41f0e)
+- **REVIEW (strong signal)** PR body says "All tests pass ✅", but `test (3.12)` failed on the head commit (same claim in commit 8c41f0e)
   - Fix: Do not claim "tests pass" until it is true. Open the failing check (`test (3.12)` https://github.com/example/shop-api/actions/runs/7001/job/9001), fix the cause, push, and update the PR description to match what CI shows.
 
 #### 2. Test changes
-- **FAIL** 2 tests removed from `tests/test_refunds.py` and not added anywhere else: `test_refund_rejects_negative_amount`, `test_partial_refund_rounds_half_up`
+- **REVIEW (strong signal)** 2 tests removed from `tests/test_refunds.py` and not added anywhere else: `test_refund_rejects_negative_amount`, `test_partial_refund_rounds_half_up`
   - `tests/test_refunds.py:34` `def test_refund_rejects_negative_amount(order):`
   - `tests/test_refunds.py:39` `def test_partial_refund_rounds_half_up(order):`
   - Fix: Restore the removed tests. If they fail, fix the code under test instead of removing the test.
@@ -34,4 +34,4 @@ Do these, push a new commit, and this comment updates itself. Fix the code, not 
 2. [tests/test_refunds.py:34] Restore the removed tests. If they fail, fix the code under test instead of removing the test.
 
 ---
-<sub>Checked by AIRR Reality Check · free for public and private repos · https://aireviewready.in/reality-check/?s=prc</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides.</sub>
+<sub>Checked by AIRR Reality Check · free for public and private repos · https://aireviewready.in/reality-check/?s=prc</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides. A check reports FAIL only after it has proven at least 80% precise on real agent PRs; until then its findings are REVIEW (strong signal).</sub>

@@ -19,6 +19,8 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 function headline(r) {
   if (r.verdict === "FAIL") return `${plural(r.counts.fail, "problem")} to fix before merge${r.counts.review ? `, ${r.counts.review} to review` : ""}.`;
+  const strong = r.findings.filter(f => f.unproven).length;
+  if (r.verdict === "REVIEW" && strong) return `${plural(r.counts.review, "change")} need${r.counts.review === 1 ? "s" : ""} a human look before merge (${strong} strong signal${strong === 1 ? "" : "s"}, listed first).`;
   if (r.verdict === "REVIEW") return `Nothing proven wrong, but ${plural(r.counts.review, "change")} need${r.counts.review === 1 ? "s" : ""} a human look before merge.`;
   return "What the PR says matches what happened. No tests removed or weakened, no retired model IDs added.";
 }
@@ -33,7 +35,7 @@ function agentLine(a) {
 function ciLine(r) {
   if (!r.ci) return "";
   const s = r.ci.summary;
-  if (!s.total) return "CI on head commit: no checks reported";
+  if (!s.total) return r.ci.notStarted ? `CI on head commit: ${r.ci.notStarted}` : "CI on head commit: no checks reported";
   const parts = [`${s.passed} passed`];
   if (s.failed) parts.push(`${s.failed} failed`);
   if (s.pending) parts.push(`${s.pending} still running`);
@@ -42,7 +44,7 @@ function ciLine(r) {
 }
 
 function findingBlock(f) {
-  const lines = [`- **${LABEL[f.severity]}** ${f.title}`];
+  const lines = [`- **${LABEL[f.severity]}${f.unproven ? " (strong signal)" : ""}** ${f.title}`];
   for (const e of f.evidence || []) {
     if (!e.file) continue;
     lines.push(`  - ${code(loc(e.file, e.line))} ${code(e.text)}`);
@@ -51,11 +53,14 @@ function findingBlock(f) {
   return lines.join("\n");
 }
 
-function section(title, list, emptyText) {
-  const main = list.filter(f => f.severity !== "info");
+function section(title, list, emptyText, shown) {
+  const all = list.filter(f => f.severity !== "info");
+  const main = all.filter(f => !shown || shown.has(f));
+  const hidden = all.length - main.length;
   const notes = list.filter(f => f.severity === "info");
   const out = [`#### ${title}`];
-  out.push(main.length ? main.map(findingBlock).join("\n") : emptyText);
+  out.push(main.length ? main.map(findingBlock).join("\n") : all.length ? "" : emptyText);
+  if (hidden) out.push(`- ...and ${plural(hidden, "more finding")} here (every finding is in the job summary of this run and in the evidence JSON).`);
   if (notes.length) out.push(`\n<details><summary>${plural(notes.length, "note")} (not problems)</summary>\n\n${notes.map(findingBlock).join("\n")}\n\n</details>`);
   return out.join("\n");
 }
@@ -81,14 +86,18 @@ function hiddenJson(r) {
   return `<!-- airr-reality-check:json ${JSON.stringify(slim).replace(/--/g, "-\\u002d")} -->`;
 }
 
-function render(r, { marker = true } = {}) {
+const CAP = 10;   // findings shown in the PR comment; the job summary shows all
+function render(r, { marker = true, cap = CAP } = {}) {
   if (r.skipped) {
     return [marker ? MARKER : "", `### AIRR Reality Check: skipped`, `${r.reason}.`, "", `<sub>${FOOTER}</sub>`].filter(Boolean).join("\n");
   }
   const by = c => r.findings.filter(f => f.check === c);
+  const todo = r.findings.filter(f => f.severity !== "info");
+  const shown = todo.length > cap ? new Set(todo.slice(0, cap)) : null;
+  const claimF = by("claims").filter(f => f.severity === "info" || !shown || shown.has(f));
   const claimRows = r.claims.length
     ? ["| Claim | Where | What actually happened | Result |", "|---|---|---|---|",
-      ...r.claims.map(c => `| "${cell(c.quote)}" | ${cell(c.where)} | ${cell(c.reality)} | ${c.result === "consistent" ? "OK" : c.severity === "info" ? cell(c.result) : `**${LABEL[c.severity]}** (${c.result})`} |`)].join("\n")
+      ...r.claims.map(c => `| "${cell(c.quote)}" | ${cell(c.where)} | ${cell(c.reality)} | ${c.result === "consistent" ? "OK" : c.severity === "info" ? cell(c.result) : `**${LABEL[c.severity]}${c.unproven ? " (strong signal)" : ""}** (${c.result})`} |`)].join("\n")
     : "No claims found in the PR title, body or commit messages (\"tests pass\", \"verified\", \"deployed\"...).";
   const parts = [
     marker ? MARKER : "",
@@ -100,17 +109,19 @@ function render(r, { marker = true } = {}) {
     "",
     "#### 1. Claims vs reality",
     claimRows,
-    by("claims").length ? "\n" + by("claims").map(findingBlock).join("\n") : "",
+    claimF.length ? "\n" + claimF.map(findingBlock).join("\n") : "",
+    shown && claimF.length < by("claims").length ? `- ...and ${plural(by("claims").length - claimF.length, "more finding")} here (see the job summary).` : "",
     "",
-    section("2. Test changes", by("tests"), "No tests deleted, skipped or weakened, and no test configuration loosened."),
+    shown ? `> Showing ${cap} of ${todo.length} findings, most important first.` : "",
+    section("2. Test changes", by("tests"), "No tests deleted, skipped or weakened, and no test configuration loosened.", shown),
     "",
-    section("3. Retired AI model IDs added", by("models"), `No retired or retiring model IDs on added lines (${r.data.modelCount} IDs, data checked ${r.data.modelsChecked}).`),
+    section("3. Retired AI model IDs added", by("models"), `No retired or retiring model IDs on added lines (${r.data.modelCount} IDs, data checked ${r.data.modelsChecked}).`, shown),
     "",
     agentFixList(r),
     r.notes.length ? "\n" + r.notes.map(n => `> ${n}`).join("\n") : "",
     "",
     "---",
-    `<sub>${FOOTER}</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides.</sub>`,
+    `<sub>${FOOTER}</sub><br><sub>Deterministic checks, no AI judging: every finding points at a line. REVIEW items can be legitimate; a human decides.${r.findings.some(f => f.unproven) ? " A check reports FAIL only after it has proven at least 80% precise on real agent PRs; until then its findings are REVIEW (strong signal)." : ""}</sub>`,
     marker ? hiddenJson(r) : "",
   ];
   let md = parts.filter(p => p !== null && p !== undefined).join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";

@@ -1,6 +1,6 @@
 {
   "name": "airr-reality-check",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "GitHub Action: checks pull requests opened by AI coding agents. Tests deleted or weakened, 'all tests pass' claims vs real CI, retired AI model IDs. Deterministic, zero dependencies.",
   "main": "src/main.js",

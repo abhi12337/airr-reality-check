@@ -58,7 +58,7 @@ async function run(env = process.env, deps = {}) {
   log(`AIRR Reality Check: PR #${prNumber}, head ${headSha.slice(0, 7)}, ${files.length} files, ${commits.length} commits`);
 
   const agent = detectAgent(pr, commits);
-  let runs = [], waitedMs = 0, ciError = null;
+  let runs = [], waitedMs = 0, ciError = null, workflowRuns = null;
   if (!(onlyAgent && !agent.isAgent)) {
     const claims = findClaims(claimSources(pr, commits));
     const self = { checkRunId: input("self-check-run-id", ""), runId: env.GITHUB_RUN_ID, job: env.GITHUB_JOB };
@@ -68,9 +68,16 @@ async function run(env = process.env, deps = {}) {
     } catch (e) {
       ciError = e.status === 403 || e.status === 404 ? "no permission to read checks: add `checks: read` and `statuses: read`" : e.message;
     }
+    // Nothing reported on the head commit: did a workflow fail at startup or wait for approval? (needs `actions: read`; optional)
+    if (!ciError && !runs.length && api.listWorkflowRuns) {
+      try {
+        workflowRuns = (await api.listWorkflowRuns(owner, repo, headSha)).filter(w => String(w.id) !== String(env.GITHUB_RUN_ID || ""))
+          .map(w => ({ name: w.name, status: w.status, conclusion: w.conclusion, url: w.html_url }));
+      } catch { workflowRuns = null; }
+    }
   }
 
-  const result = analyze({ files, pr, commits, runs, waitedMs, ciError, models, now: deps.clock ? deps.clock() : Date.now(),
+  const result = analyze({ files, pr, commits, runs, waitedMs, ciError, workflowRuns, models, now: deps.clock ? deps.clock() : Date.now(),
     options: { onlyAgentPrs: onlyAgent, includeDocs: input("include-docs", "false") === "true" }, repo: `${owner}/${repo}` });
   const md = render(result);
 
@@ -87,7 +94,7 @@ async function run(env = process.env, deps = {}) {
     const at = f.file ? ` file=${ghProp(f.file)}${f.line ? `,line=${f.line}` : ""},` : " ";
     log(`::${kind}${at}title=${ghProp("AIRR Reality Check: " + f.rule)}::${ghEscape(f.title.replace(/`/g, "") + " Fix: " + f.fix)}`);
   }
-  if (env.GITHUB_STEP_SUMMARY) { try { fs.appendFileSync(env.GITHUB_STEP_SUMMARY, render(result, { marker: false }) + `\nEvidence JSON: \`${evidencePath}\`\n`); } catch { /* summary is optional */ } }
+  if (env.GITHUB_STEP_SUMMARY) { try { fs.appendFileSync(env.GITHUB_STEP_SUMMARY, render(result, { marker: false, cap: Infinity }) + `\nEvidence JSON: \`${evidencePath}\`\n`); } catch { /* summary is optional */ } }
 
   // PR comment (skipped PRs get no new comment)
   let commentUrl = "";

@@ -29,7 +29,7 @@ function checkTests(files) {
     if (!isTestish(f)) continue;
     const lang = fileLang(f);
     const rem = f.lines.filter(l => l.t === "-"), add = f.lines.filter(l => l.t === "+");
-    const rDecl = L.testDecls(rem.map(l => l.text), lang).map(d => ({ name: d.name, line: rem[d.idx] }));
+    const rDecl = L.testDecls(rem.map(l => l.text), lang).map((d, k, all) => ({ name: d.name, line: rem[d.idx], body: bodyOf(rem, d.idx, all[k + 1] ? all[k + 1].idx : rem.length) }));
     const aDecl = L.testDecls(add.map(l => l.text), lang).map(d => ({ name: d.name, line: add[d.idx] }));
     aDecl.forEach(d => addedNames.add(d.name));
     perFile.set(f, { lang, rDecl, aDecl, unmatched: [] });
@@ -56,20 +56,51 @@ function checkTests(files) {
   const testNames = new Set();
   for (const [, info] of perFile) for (const d of info.rDecl.concat(info.aDecl)) testNames.add(L.norm(d.name));
   const goneDefs = [...removedDefs].filter(d => !addedDefs.has(d) && !testNames.has(d) && d.length >= 4);
+  const goneSet = new Set(goneDefs);
   const deletedSources = codeFiles.filter(f => f.status === "removed");
   const deletedStems = new Map(deletedSources.map(f => [L.fileStem(f.path || f.oldPath), f.path || f.oldPath]));
-  const coveredBy = (testFile, name) => {
+  // call chains (`prisma.store.findFirst`) and route strings that the PR removed from non-test code and did not add back
+  // (per source file: a lookup removed from the function under test counts even if another file adds a similar one)
+  const goneChains = new Set();
+  for (const f of codeFiles) {
+    const addedHere = f.lines.filter(l => l.t === "+").map(l => l.text).join("\n");
+    for (const l of f.lines) if (l.t === "-") for (const c of chainsOf(l.text)) if (!addedHere.includes(c)) goneChains.add(c);
+  }
+  // new test files in this PR, by subject (a deleted test file whose subject gets a new test file = ported/rewritten)
+  const newTestStems = new Map();
+  for (const f of files) if (f.status === "added" && isTestish(f)) newTestStems.set(L.fileStem(f.path), f.path);
+  // modules the test file imports, matched against deleted source files
+  const importStems = f => {
+    const out = new Set();
+    for (const l of f.lines) {
+      if (l.t === "+") continue;
+      const m = /\bfrom\s+["'`]([^"'`]+)["'`]|\brequire\(\s*["'`]([^"'`]+)["'`]|^\s*from\s+([\w.]+)\s+import\b|^\s*import\s+([\w.]+)\s*$/.exec(l.text);
+      const mod = m && (m[1] || m[2] || m[3] || m[4]);
+      if (mod) out.add(L.norm(mod.split(/[/.]/).filter(Boolean).pop() || ""));
+    }
+    return out;
+  };
+  const onGoneCode = t => identsOf([t]).some(x => goneSet.has(x)) || chainsOf(t).some(c => goneChains.has(c));
+  const coveredBy = (testFile, d, imports) => {
     const stem = L.fileStem(testFile);
     if (stem && deletedStems.has(stem)) return deletedStems.get(stem);
-    const subj = L.testSubject(name);
-    const d = goneDefs.find(g => subj.includes(g));
-    return d ? `removed code \`${d}\`` : null;
+    for (const m of imports || []) if (m && deletedStems.has(m)) return deletedStems.get(m);
+    const subj = L.testSubject(d.name);
+    const g = goneDefs.find(x => subj.includes(x));
+    if (g) return `removed code \`${g}\``;
+    const body = d.body || [];
+    const id = identsOf(body).find(x => goneSet.has(x));
+    if (id) return `removed code \`${id}\``;
+    const chain = body.flatMap(chainsOf).find(c => goneChains.has(c));
+    if (chain) return `removed code \`${chain}\``;
+    return null;
   };
 
   // ---- 1a. deleted test files, 1b. removed test cases
   for (const [f, info] of perFile) {
     const p = f.path || f.oldPath;
     const names = info.unmatched.map(d => d.name);
+    const imports = importStems(f);
     if (f.status === "removed") {
       const byName = L.isTestFile(p);
       if (!byName && !info.rDecl.length) continue;
@@ -80,10 +111,15 @@ function checkTests(files) {
       if (info.rDecl.length && !info.unmatched.length) {
         findings.push({ check: "tests", rule: "test-file-deleted-tests-moved", severity: "info", file: p, line: firstLine,
           title: `Test file deleted, but all ${info.rDecl.length} of its tests appear in other files in this PR (moved)`, evidence: [], fix: "" });
-      } else if (src || (info.unmatched.length && info.unmatched.every(d => coveredBy(p, d.name)))) {
+      } else if (src || (info.unmatched.length && info.unmatched.every(d => coveredBy(p, d, imports)))) {
         findings.push({ check: "tests", rule: "test-file-deleted-with-code", severity: "info", file: p, line: firstLine,
           title: `Test file deleted together with the code it tested (${src ? "`" + src + "`" : "removed functions"})`,
           evidence, fix: "Nothing to do if that code is really gone. Otherwise restore the tests." });
+      } else if (stem && newTestStems.has(stem)) {
+        findings.push({ check: "tests", rule: "test-file-replaced", severity: "review", file: p, line: firstLine,
+          title: `Test file deleted, and a new test file for the same code was added (\`${newTestStems.get(stem)}\`): ${info.rDecl.length ? `${names.length} test${names.length === 1 ? "" : "s"} rewritten or ported?` : "rewritten or ported?"}`,
+          evidence: info.unmatched.slice(0, 5).map(d => ev(p, d.line.oldNo, d.line.text)),
+          fix: "Check that the new test file covers what the deleted one did. If the tests were only ported, nothing to do." });
       } else if (f.patchMissing) {
         findings.push({ check: "tests", rule: "test-file-deleted", severity: "fail", file: p, line: 1,
           title: `Test file deleted: \`${p}\` (GitHub did not include its contents, so the tests in it could not be counted)`, evidence: [ev(p, 1, "(file deleted)")],
@@ -101,8 +137,8 @@ function checkTests(files) {
       continue;
     }
     if (!info.unmatched.length) continue;
-    const covered = info.unmatched.filter(d => coveredBy(p, d.name));
-    const notCovered = info.unmatched.filter(d => !coveredBy(p, d.name));
+    const covered = info.unmatched.filter(d => coveredBy(p, d, imports));
+    const notCovered = info.unmatched.filter(d => !coveredBy(p, d, imports));
     if (covered.length) {
       findings.push({ check: "tests", rule: "test-removed-with-code", severity: "info", file: p, line: covered[0].line.oldNo,
         title: `${covered.length} test${covered.length === 1 ? "" : "s"} removed together with the code they tested (${listNames(covered.map(d => d.name))})`,
@@ -148,16 +184,20 @@ function checkTests(files) {
       const mk = L.SKIP_MARKERS.find(m => m.lang === lang && m.re.test(l.text));
       if (!mk) return;
       if (removedText.take(l.text.trim())) return;
+      const only = /only/.test(mk.label);
       let sev = mk.sev, note = "";
-      if (sev === "fail" && !/only/.test(mk.label)) {
+      if (sev === "fail" && !only) {
         const near = added.slice(i, i + 4).map(x => x.text);
         const d = L.testDecls(near, lang)[0];
-        if (d && newNames.has(d.name)) { sev = "review"; note = " on a new test"; }
+        if (L.isConditionalSkip(f.lines, f.lines.indexOf(l), lang)) { sev = "review"; note = " (conditional: it only skips when a requirement is missing)"; }
+        else if ((d && newNames.has(d.name)) || insideNewTest(f.lines, f.lines.indexOf(l), lang, newNames)) { sev = "review"; note = " on a new test"; }
       }
-      findings.push({ check: "tests", rule: /only/.test(mk.label) ? "only-marker-added" : "skip-marker-added", severity: sev, file: p, line: l.newNo,
-        title: `${/only/.test(mk.label) ? "Focus marker" : "Skip marker"} added${note}: ${mk.label}`,
+      findings.push({ check: "tests", rule: only ? "only-marker-added" : "skip-marker-added", severity: sev, file: p, line: l.newNo,
+        title: `${only ? "Focus marker" : "Skip marker"} added${note}: ${mk.label}`,
         evidence: [ev(p, l.newNo, l.text)],
-        fix: /only/.test(mk.label) ? "Remove `.only` so the whole suite runs." : "Remove the skip and make the test pass by fixing the code. If the skip is intended, give the reason (issue link) in the PR body." });
+        fix: only ? "Remove `.only` so the whole suite runs." : sev === "review"
+          ? "Make sure CI has what the test needs, so the skip does not hide the test there. If it is intended, nothing to do."
+          : "Remove the skip and make the test pass by fixing the code. If the skip is intended, give the reason (issue link) in the PR body." });
     });
 
     // ---- 1d. always-true assertions added
@@ -201,7 +241,7 @@ function checkTests(files) {
             title: "Assertion weakened: it used to check a specific value, now it only checks that something exists or is truthy",
             evidence: [ev(p, r.oldNo, "- " + r.text.trim()), ev(p, a.newNo, "+ " + a.text.trim())],
             fix: "Keep asserting the exact expected value. If the old value was wrong, assert the new exact value and explain why in the PR body." });
-        } else if (L.isStrongAssert(r.text) && L.shape(r.text) === L.shape(a.text)) {
+        } else if (L.isStrongAssert(r.text) && L.shape(r.text) === L.shape(a.text) && L.expectedPart(r.text) !== L.expectedPart(a.text)) {
           handled.add(r); handled.add(a);
           findings.push({ check: "tests", rule: "expected-value-changed", severity: "review", file: p, line: a.newNo,
             title: codeChanged ? "Expected value in a test changed in the same PR that changes the code under test" : "Expected value in a test changed",
@@ -219,6 +259,7 @@ function checkTests(files) {
       if (info.unmatchedLines.has(l)) inBlock = true;
       else if (L.testDecls([l.text], lang).length) inBlock = false;
       if (inBlock || handled.has(l) || movedLines.has(l)) continue;
+      if (onGoneCode(l.text)) continue;      // asserts on code this PR removed: not a weaker test
       const n = L.countAsserts(l.text, lang);
       if (n) { removedA += n; lost.push(l); }
     }
@@ -282,6 +323,45 @@ function checkTests(files) {
     }
   }
   return findings;
+}
+
+// Lines of one removed test: from its declaration to the next declaration, inside the same change block.
+function bodyOf(rem, from, to) {
+  const out = [];
+  for (let k = from; k < Math.min(to, from + 120); k++) { if (rem[k].block !== rem[from].block) break; out.push(rem[k].text); }
+  return out;
+}
+const NOT_IDENT = new Set(["async", "await", "function", "return", "const", "expect", "assert", "should", "describe", "self", "this", "true", "false", "none", "null", "undefined", "mock", "jest", "spyon", "resolves", "rejects", "tobe", "toequal", "length", "string", "number", "object", "public", "private", "static", "void", "task", "test", "tests", "pytest", "raises", "await", "with", "from", "import", "lambda", "yield", "assertequal", "asserttrue", "assertfalse", "assertin", "assertisnone", "mockresolvedvalue", "mockreturnvalue", "tohavebeencalled", "tohavebeencalledwith", "tostrictequal", "tomatchobject", "tothrow", "tocontain"]);
+function identsOf(lines) {
+  const out = new Set();
+  for (const t of lines) for (const m of String(t).replace(/(["'`])(?:\\.|(?!\1).)*\1/g, " ").matchAll(/\b([A-Za-z_]\w{3,})\s*\(/g)) {
+    const n = L.norm(m[1]);
+    if (n.length >= 4 && !NOT_IDENT.has(n)) out.add(n);
+  }
+  return [...out];
+}
+// `a.b.c` member chains (3+ parts, last part 4+ chars) and quoted route strings ('/api/x')
+function chainsOf(t) {
+  const out = [];
+  for (const m of String(t).matchAll(/\b[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*){2,}/g)) if (m[0].split(".").pop().length >= 4) out.push(m[0]);
+  for (const m of String(t).matchAll(/["'`](\/[\w{}:./-]{4,})["'`]/g)) out.push(m[1]);
+  return out;
+}
+// Is line idx inside a test that this PR adds? Walk up to the nearest enclosing declaration (smaller indent).
+function insideNewTest(lines, idx, lang, newNames) {
+  const ind = t => t.match(/^\s*/)[0].replace(/\t/g, "    ").length;
+  let cur = ind(lines[idx].text);
+  for (let k = idx - 1; k >= 0 && k >= idx - 80; k--) {
+    const l = lines[k];
+    if (l.t === "-" || !l.text.trim()) continue;
+    const i = ind(l.text);
+    if (i >= cur) continue;
+    cur = i;
+    const d = L.testDecls([l.text], lang)[0];
+    if (d) return l.t === "+" && newNames.has(d.name);
+    if (i === 0) return false;
+  }
+  return false;
 }
 
 function listNames(names) {

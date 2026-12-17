@@ -89,9 +89,10 @@ test("deploy claim with a Vercel status -> consistent", () => {
   assert.equal(r.result, "consistent");
 });
 
-test("'fixed' claim + failing CI -> review (a check cannot prove a fix)", () => {
+test("'fixed' claim + failing CI -> a note only (a check can neither prove nor disprove a fix; GitHub already shows the red check)", () => {
   const [r] = evalOne("Fixed the race in the scheduler", [run("test", "failure")]);
-  assert.equal(r.severity, "review");
+  assert.equal(r.result, "contradicted");
+  assert.equal(r.severity, "info");
 });
 
 test("CI not readable (missing permission) -> unverified with the reason", () => {

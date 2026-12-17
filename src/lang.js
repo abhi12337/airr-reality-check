@@ -95,7 +95,8 @@ const SKIP_MARKERS = [
   { lang: "py", re: /@pytest\.mark\.skipif\b/, label: "pytest skipif marker", sev: "review" },
   { lang: "py", re: /@unittest\.(skip|expectedFailure)\b(?!If|Unless)/, label: "unittest skip", sev: "fail" },
   { lang: "py", re: /@unittest\.skip(If|Unless)\b/, label: "unittest conditional skip", sev: "review" },
-  { lang: "py", re: /\bpytest\.skip\s*\(|\bself\.skipTest\s*\(/, label: "skip call inside a test", sev: "fail" },
+  { lang: "py", re: /\bpytest\.importorskip\s*\(/, label: "pytest.importorskip (skips when a package is missing)", sev: "review" },
+  { lang: "py", re: /\bpytest\.skip\s*\(|\bself\.skipTest\s*\(|\braise\s+(?:unittest\.)?SkipTest\b/, label: "skip call inside a test", sev: "fail" },
   { lang: "js", re: /(?:^|[^.\w$])(?:it|test|describe|context|suite|specify)\.only\s*\(|(?:^|[^.\w$])f(?:it|describe)\s*\(/, label: ".only (every other test in the file stops running)", sev: "fail" },
   { lang: "js", re: /(?:^|[^.\w$])(?:it|test|describe|context|suite|specify)\.(?:skip|todo)\s*\(|(?:^|[^.\w$])x(?:it|test|describe|context|specify)\s*\(/, label: "skipped test (.skip / x-prefix)", sev: "fail" },
   { lang: "js", re: /(?:^|[^.\w$])(?:it|test|describe)\.skipIf\s*\(/, label: "conditional skip (.skipIf)", sev: "review" },
@@ -109,6 +110,38 @@ const SKIP_MARKERS = [
   { lang: "ex", re: /@tag\s+:skip\b|@moduletag\s+:skip\b/, label: "@tag :skip", sev: "fail" },
   { lang: "dart", re: /\bskip:\s*(true|['"])/, label: "skip:", sev: "fail" },
 ];
+
+// A runtime skip that only fires when something is missing: `if not ES_URL: pytest.skip()`,
+// `except ImportError: self.skipTest()`, `skip "..." if cond` (Ruby), `if testing.Short() { t.Skip() }`.
+// Looks at the line itself and at the nearest enclosing line (smaller indent) above it.
+const CONTROL = /^\s*(?:\}\s*)?(?:if|elif|else|except|try|unless|rescue|catch|when|case|switch|with|guard)\b|^\s*\}?\s*(?:else\s+)?if\s*\(|\bcatch\s*\(|^\s*(?:if|unless)\b|\bif\s+.+\{\s*$|\?\s*$/;
+function isConditionalSkip(lines, idx, lang) {
+  const l = lines[idx];
+  if (!l) return false;
+  const t = l.text;
+  // same line: `skip "x" if cond` (Ruby), `if not x: pytest.skip()`. Not for static JS markers (`it.skip(..., () => { if ...`).
+  if (lang !== "js" && /^\s*(?:if|elif|unless)\b.*[:{]|\b(?:if|unless)\b\s+\S/.test(t.replace(/(["'`])(?:\\.|(?!\1).)*\1/g, "S")) && !/^\s*@/.test(t)) return true;
+  if (/\bskipif\b|skipIf|skipUnless|\bimportorskip\b|XCTSkip(?:If|Unless)/.test(t)) return true;
+  const ind = x => x.match(/^\s*/)[0].replace(/\t/g, "    ").length;
+  const mine = ind(t);
+  for (let k = idx - 1; k >= 0 && k >= idx - 40; k--) {
+    const p = lines[k];
+    if (p.t === "-" || !p.text.trim() || /^\s*(#|\/\/)/.test(p.text)) continue;
+    if (ind(p.text) >= mine) continue;
+    return CONTROL.test(p.text);
+  }
+  return false;
+}
+
+// The expected side of an assertion: `.toBe(x)` -> "x", `a == b` -> "b". Null when there is no clear expected side.
+function expectedPart(t) {
+  const s = String(t).trim();
+  const js = /\.(?:toBe|toEqual|toStrictEqual|toMatchObject|toHaveLength|toHaveBeenCalledWith|toHaveBeenNthCalledWith|toThrow|toContain|toMatch|toHaveProperty)\s*\(([\s\S]*)$/.exec(s);
+  if (js) return js[1].replace(/\s+/g, " ").trim();
+  const eq = /^(?:assert\s+|.*\b(?:assert|expect)\w*\s*\(?).*?[^=!<>]==\s*([\s\S]*)$/.exec(s);
+  if (eq) return eq[1].replace(/\s+/g, " ").trim();
+  return s;   // unknown shape: compare the whole line
+}
 
 // --- assertions --------------------------------------------------------------------------
 const ASSERT = {
@@ -191,5 +224,5 @@ const TEST_CMD = /\b(pytest|py\.test|jest|vitest|mocha|ava|karma|playwright\s+te
 
 module.exports = {
   CODE_EXT, isTestFile, isConfigFile, isWorkflowFile, langOf, testDecls, hasInlineTests, SKIP_MARKERS,
-  ASSERT, countAsserts, isTrivialAssert, isStrongAssert, isWeakAssert, shape, defName, norm, testSubject, fileStem, TEST_CMD,
+  ASSERT, countAsserts, isTrivialAssert, isConditionalSkip, expectedPart, isStrongAssert, isWeakAssert, shape, defName, norm, testSubject, fileStem, TEST_CMD,
 };
