@@ -1,5 +1,5 @@
 name: "AIRR Reality Check"
-description: "AI agents say 'done'. Reality Check shows what actually happened: deleted/skipped/weakened tests, 'tests pass' claims vs real CI, retired AI model IDs."
+description: "Checks AI-agent PRs: false 'tests pass' claims, deleted or weakened tests, retired AI model IDs. No AI judging."
 author: "Abheesht Tripathi"
 branding:
   icon: "check-circle"
